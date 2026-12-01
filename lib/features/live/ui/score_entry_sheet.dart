@@ -5,14 +5,18 @@ import '../../../core/theme/phosphor_icons.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/nuni_chip.dart';
 
+/// Strokes recorded for a cross ("X"): always 10, never typed in (PO,
+/// 2026-12-01, Q281).
+const crossStrokes = 10;
+
 /// Inline score entry (plan 08): chips 0-9, plus a value of 10 or more --
-/// for strokes it's behind an "X" chip (rarely needed); for Free's points
-/// (Q7b) it's always visible next to the chips, since points up to 20 are
-/// unremarkable there. Picking a value closes the sheet immediately (PO
-/// feedback, 2026-09-17: the drawer used to stay open after a tap) and
-/// returns it -- the caller is the one that actually saves it (plan 08's
-/// "enregistrement immédiat"), so it can show its own error handling on a
-/// context that outlives this sheet.
+/// for strokes it's the "X" chip, which records [crossStrokes] at once;
+/// for Free's points (Q7b) it's a field always visible next to the chips,
+/// since points up to 20 are unremarkable there. Picking a value closes the
+/// sheet immediately (PO feedback, 2026-09-17: the drawer used to stay open
+/// after a tap) and returns it -- the caller is the one that actually saves
+/// it (plan 08's "enregistrement immédiat"), so it can show its own error
+/// handling on a context that outlives this sheet.
 Future<int?> showScoreEntrySheet(
   BuildContext context, {
   required String teamLabel,
@@ -47,13 +51,11 @@ class ScoreEntrySheet extends StatefulWidget {
 
 class _ScoreEntrySheetState extends State<ScoreEntrySheet> {
   final _customController = TextEditingController();
-  bool _customFieldOpen = false;
 
   @override
   void initState() {
     super.initState();
-    _customFieldOpen = widget.isPoints || (widget.initialValue ?? 0) > 9;
-    if ((widget.initialValue ?? 0) > 9) {
+    if (widget.isPoints && (widget.initialValue ?? 0) > 9) {
       _customController.text = '${widget.initialValue}';
     }
   }
@@ -108,18 +110,17 @@ class _ScoreEntrySheetState extends State<ScoreEntrySheet> {
                 NuniChip(
                   label: l10n.sessionsLiveScoreMoreChip,
                   selected: (widget.initialValue ?? 0) > 9,
-                  onTap: () => setState(() => _customFieldOpen = true),
+                  onTap: () => Navigator.of(context).pop(crossStrokes),
                 ),
             ],
           ),
-          if (_customFieldOpen) ...[
+          if (widget.isPoints) ...[
             const SizedBox(height: 12),
             Row(
               children: [
                 Expanded(
                   child: TextField(
                     controller: _customController,
-                    autofocus: !widget.isPoints,
                     keyboardType: TextInputType.number,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     decoration: InputDecoration(

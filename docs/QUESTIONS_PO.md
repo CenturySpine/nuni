@@ -3227,3 +3227,10 @@ Suggestion : la carte prend la hauteur de son contenu (environ 1080 × 380 pour 
 comme avec une photo : une seule règle de mise en page. Limite connue : une image très allongée
 peut être moins bien mise en valeur par certaines messageries.
 Réponse PO (2026-11-16) : d'accord pour la hauteur du contenu.
+
+**Q281 ☑ — La croix (« X ») de la saisie des coups : valeur fixe ou saisie ?**
+Constat : toucher « X » ouvrait un champ « Valeur exacte (10 à 20) » à remplir et valider.
+Réponse PO (2026-12-01) : la croix vaut **toujours 10 coups** ; plus de champ, toucher « X »
+enregistre 10 et ferme la feuille, comme un chiffre. Le mode Libre (points) garde son champ de
+10 à 20 (Q7b), qui n'est pas une croix. Un score de coups déjà enregistré au-delà de 10 n'est pas
+modifié ; la feuille le montre sur « X », et le toucher le remplace par 10.

@@ -42,7 +42,7 @@ Plans 03 (temps réel, RLS), 06, 07.
   - liste des trous joués, dernier en tête et mis en évidence, chaque carte montrant chaque équipe
     avec coups et points (ou points seuls en Stroke Play) et les équipes sans score signalées ;
   - saisie inline : toucher une équipe ouvre une feuille en bas d'écran avec les chips 0–9 et "X"
-    (10+), enregistrement immédiat (upsert `scores`), sans écran dédié ni bouton "Enregistrer".
+    (la croix, toujours 10 coups, sans valeur à saisir : Q281), enregistrement immédiat (upsert `scores`), sans écran dédié ni bouton "Enregistrer".
     Le score calculé s'affiche en direct. En mode Libre la feuille demande des points (Q7b) et
     n'affiche pas de coups. Q8 tranchée : membre = sa propre équipe, créateur et co-organisateurs =
     toutes les équipes. H (Q8) : je peux saisir mon équipe ; le créateur

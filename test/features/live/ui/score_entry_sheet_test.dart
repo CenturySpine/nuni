@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nuni/features/live/ui/score_entry_sheet.dart';
 import 'package:nuni/l10n/generated/app_localizations.dart';
+import 'package:nuni/shared/nuni_chip.dart';
 
 /// The sheet no longer saves anything itself (PO feedback, 2026-09-17: it
 /// used to stay open after a tap) -- it just picks a value and pops with
@@ -65,7 +66,7 @@ void main() {
     expect(await result, 4);
   });
 
-  testWidgets('strokes mode hides the custom field until "X" is tapped', (
+  testWidgets('strokes mode: "X" closes the sheet with 10, no field', (
     tester,
   ) async {
     Future<int?>? result;
@@ -76,13 +77,21 @@ void main() {
     await tester.tap(find.text('X'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(TextField), findsOneWidget);
-    await tester.enterText(find.byType(TextField), '14');
-    await tester.testTextInput.receiveAction(TextInputAction.done);
-    await tester.pumpAndSettle();
-
     expect(find.byType(BottomSheet), findsNothing);
-    expect(await result, 14);
+    expect(await result, crossStrokes);
+    expect(crossStrokes, 10);
+  });
+
+  testWidgets('strokes mode: a score above 9 selects "X", still no field', (
+    tester,
+  ) async {
+    await pumpAndOpen(tester, (_) {}, initialValue: 14);
+
+    expect(find.byType(TextField), findsNothing);
+    final xChip = tester.widget<NuniChip>(
+      find.ancestor(of: find.text('X'), matching: find.byType(NuniChip)),
+    );
+    expect(xChip.selected, isTrue);
   });
 
   testWidgets('points mode always shows the custom field, no "X" chip', (
